@@ -43,6 +43,7 @@ const generateFakeData = () => {
 export default function Dashboard() {
   const [data, setData] = useState(generateFakeData());
   const [selectedTab, setSelectedTab] = useState('overview');
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
     // Update data every 5 seconds to simulate real-time updates
@@ -54,23 +55,39 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6">
+    <div className={`min-h-screen p-6 transition-colors ${
+      isDarkMode 
+        ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white' 
+        : 'bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-900'
+    }`}>
       {/* Header */}
-      <header className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Tech Project Analytics</h1>
-        <p className="text-slate-400">Real-time insights and performance metrics</p>
+      <header className="mb-8 flex justify-between items-start">
+        <div>
+          <h1 className="text-4xl font-bold mb-2">Tech Project Analytics</h1>
+          <p className={isDarkMode ? 'text-slate-400' : 'text-gray-600'}>Real-time insights and performance metrics</p>
+        </div>
+        <button
+          onClick={() => setIsDarkMode(!isDarkMode)}
+          className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+            isDarkMode 
+              ? 'bg-slate-700 hover:bg-slate-600 text-white' 
+              : 'bg-gray-200 hover:bg-gray-300 text-gray-900'
+          }`}
+        >
+          {isDarkMode ? '☀️ Light' : '🌙 Dark'}
+        </button>
       </header>
 
       {/* Tabs */}
-      <div className="flex gap-4 mb-6 border-b border-slate-700">
+      <div className={`flex gap-4 mb-6 border-b ${isDarkMode ? 'border-slate-700' : 'border-gray-300'}`}>
         {['overview', 'projects', 'activity'].map((tab) => (
           <button
             key={tab}
             onClick={() => setSelectedTab(tab)}
             className={`px-4 py-2 capitalize transition-colors ${
               selectedTab === tab
-                ? 'border-b-2 border-blue-500 text-white'
-                : 'text-slate-400 hover:text-white'
+                ? `border-b-2 border-blue-500 ${isDarkMode ? 'text-white' : 'text-gray-900'}`
+                : `${isDarkMode ? 'text-slate-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`
             }`}
           >
             {tab}
@@ -83,30 +100,40 @@ export default function Dashboard() {
         <div className="space-y-6">
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Total Users</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Total Users</div>
               <div className="text-3xl font-bold">{data.overview.totalUsers.toLocaleString()}</div>
-              <div className="text-green-400 text-sm mt-2">↑ 12.5% from last month</div>
+              <div className="text-green-500 text-sm mt-2">↑ 12.5% from last month</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Active Projects</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Active Projects</div>
               <div className="text-3xl font-bold">{data.overview.activeProjects}</div>
-              <div className="text-green-400 text-sm mt-2">↑ 8.3% from last month</div>
+              <div className="text-green-500 text-sm mt-2">↑ 8.3% from last month</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Deployments</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Deployments</div>
               <div className="text-3xl font-bold">{data.overview.deployments.toLocaleString()}</div>
-              <div className="text-green-400 text-sm mt-2">↑ 23.1% from last month</div>
+              <div className="text-green-500 text-sm mt-2">↑ 23.1% from last month</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Uptime</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Uptime</div>
               <div className="text-3xl font-bold">{data.overview.uptime}%</div>
-              <div className="text-green-400 text-sm mt-2">Last 30 days</div>
+              <div className="text-green-500 text-sm mt-2">Last 30 days</div>
             </div>
           </div>
 
           {/* User Growth Chart */}
-          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+          <div className={`backdrop-blur rounded-lg p-6 border ${
+            isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+          }`}>
             <h3 className="text-xl font-semibold mb-4">User Growth (Last 30 Days)</h3>
             <div className="h-64 flex items-end gap-1">
               {data.userGrowth.map((day, i) => (
@@ -115,7 +142,9 @@ export default function Dashboard() {
                     className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t transition-all hover:from-blue-400 hover:to-blue-300"
                     style={{ height: `${(day.users / 13000) * 100}%` }}
                   />
-                  <div className="text-xs text-slate-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className={`text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity ${
+                    isDarkMode ? 'text-slate-500' : 'text-gray-500'
+                  }`}>
                     {day.date}
                   </div>
                 </div>
@@ -125,20 +154,28 @@ export default function Dashboard() {
 
           {/* Performance Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Avg Response Time</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Avg Response Time</div>
               <div className="text-2xl font-bold">{data.performance.avgResponseTime}ms</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Requests/Min</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Requests/Min</div>
               <div className="text-2xl font-bold">{data.performance.requestsPerMin.toLocaleString()}</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">Error Rate</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>Error Rate</div>
               <div className="text-2xl font-bold">{data.performance.errorRate}%</div>
             </div>
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">CPU Usage</div>
+            <div className={`backdrop-blur rounded-lg p-6 border ${
+              isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+            }`}>
+              <div className={`text-sm mb-2 ${isDarkMode ? 'text-slate-400' : 'text-gray-600'}`}>CPU Usage</div>
               <div className="text-2xl font-bold">{data.performance.cpuUsage}%</div>
             </div>
           </div>
@@ -148,16 +185,18 @@ export default function Dashboard() {
       {/* Projects Tab */}
       {selectedTab === 'projects' && (
         <div className="space-y-6">
-          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+          <div className={`backdrop-blur rounded-lg p-6 border ${
+            isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+          }`}>
             <h3 className="text-xl font-semibold mb-4">Project Distribution</h3>
             <div className="space-y-4">
               {data.projectStats.map((stat, i) => (
                 <div key={i}>
                   <div className="flex justify-between mb-2">
-                    <span className="text-slate-300">{stat.name}</span>
+                    <span className={isDarkMode ? 'text-slate-300' : 'text-gray-700'}>{stat.name}</span>
                     <span className="font-semibold">{stat.count}</span>
                   </div>
-                  <div className="w-full bg-slate-700 rounded-full h-3">
+                  <div className={`w-full rounded-full h-3 ${isDarkMode ? 'bg-slate-700' : 'bg-gray-200'}`}>
                     <div
                       className={`${stat.color} h-3 rounded-full transition-all duration-500`}
                       style={{ width: `${(stat.count / 342) * 100}%` }}
@@ -173,21 +212,25 @@ export default function Dashboard() {
       {/* Activity Tab */}
       {selectedTab === 'activity' && (
         <div className="space-y-6">
-          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+          <div className={`backdrop-blur rounded-lg p-6 border ${
+            isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-200 shadow-sm'
+          }`}>
             <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
             <div className="space-y-4">
               {data.recentActivity.map((activity, i) => (
-                <div key={i} className="flex items-center gap-4 p-4 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center font-bold">
+                <div key={i} className={`flex items-center gap-4 p-4 rounded-lg transition-colors ${
+                  isDarkMode ? 'bg-slate-700/30 hover:bg-slate-700/50' : 'bg-gray-50 hover:bg-gray-100'
+                }`}>
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center font-bold text-white">
                     {activity.user.charAt(0)}
                   </div>
                   <div className="flex-1">
-                    <div className="text-white">
+                    <div>
                       <span className="font-semibold">{activity.user}</span>
-                      <span className="text-slate-400"> {activity.action} </span>
+                      <span className={isDarkMode ? 'text-slate-400' : 'text-gray-600'}> {activity.action} </span>
                       <span className="font-semibold">{activity.project}</span>
                     </div>
-                    <div className="text-slate-500 text-sm">{activity.time}</div>
+                    <div className={`text-sm ${isDarkMode ? 'text-slate-500' : 'text-gray-500'}`}>{activity.time}</div>
                   </div>
                 </div>
               ))}
@@ -198,4 +241,12 @@ export default function Dashboard() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
 
