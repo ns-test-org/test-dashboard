@@ -2,83 +2,200 @@
 
 import { useEffect, useState } from 'react';
 
-const slogans = [
-  "Turn chats into apps",
-  "Prompt. Ship. Repeat.",
-  "Build anything from a chat",
-  "Ideas → Apps, instantly",
-  "From zero to MVP in minutes",
-  "Your cofounder in the command line",
-  "Draft, iterate, deploy",
-  "Ship faster than you can type",
-  "Design in text, deliver in code",
-  "Dream it. Prompt it. Run it.",
-  "Chat-native app building",
-  "From prompt to product",
-  "One prompt, infinite apps",
-  "Stop scaffolding. Start shipping.",
-  "Prototype at the speed of thought",
-  "Make conversations executable"
-];
+// Fake analytics data
+const generateFakeData = () => {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  
+  return {
+    overview: {
+      totalUsers: 12847,
+      activeProjects: 342,
+      deployments: 1893,
+      uptime: 99.97
+    },
+    userGrowth: Array.from({ length: 30 }, (_, i) => ({
+      date: new Date(now - (29 - i) * dayMs).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      users: Math.floor(10000 + Math.random() * 3000 + i * 100)
+    })),
+    projectStats: [
+      { name: 'Web Apps', count: 156, color: 'bg-blue-500' },
+      { name: 'APIs', count: 89, color: 'bg-green-500' },
+      { name: 'Mobile', count: 67, color: 'bg-purple-500' },
+      { name: 'Other', count: 30, color: 'bg-orange-500' }
+    ],
+    recentActivity: [
+      { user: 'Alice Chen', action: 'deployed', project: 'E-commerce Dashboard', time: '2 min ago' },
+      { user: 'Bob Smith', action: 'created', project: 'Analytics API', time: '15 min ago' },
+      { user: 'Carol Davis', action: 'updated', project: 'Mobile App v2', time: '1 hour ago' },
+      { user: 'David Kim', action: 'deployed', project: 'Payment Gateway', time: '2 hours ago' },
+      { user: 'Emma Wilson', action: 'created', project: 'Social Platform', time: '3 hours ago' }
+    ],
+    performance: {
+      avgResponseTime: 142,
+      requestsPerMin: 8234,
+      errorRate: 0.03,
+      cpuUsage: 67
+    }
+  };
+};
 
-export default function Landing() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
+export default function Dashboard() {
+  const [data, setData] = useState(generateFakeData());
+  const [selectedTab, setSelectedTab] = useState('overview');
 
   useEffect(() => {
+    // Update data every 5 seconds to simulate real-time updates
     const interval = setInterval(() => {
-      setIsVisible(false);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % slogans.length);
-        setIsVisible(true);
-      }, 400);
-    }, 2800);
+      setData(generateFakeData());
+    }, 5000);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-black text-white">
-      {/* Enhanced animated aurora background layers */}
-      <div className="absolute inset-0 bg-aurora-layer-1" />
-      <div className="absolute inset-0 bg-aurora-layer-2" />
-      <div className="absolute inset-0 bg-aurora-layer-3" />
-      
-      {/* Floating particles overlay */}
-      <div className="absolute inset-0 bg-particles" />
-      
-      {/* Main content - centered */}
-      <main className="relative z-10 h-full flex flex-col items-center justify-center px-6">
-        <h1 className="text-center text-[clamp(28px,6vw,64px)] font-medium tracking-tight mb-4">
-          Turn Chats into Apps
-        </h1>
-        
-        {/* Rotating slogans */}
-        <div className="mt-4 h-8 md:h-10 overflow-hidden flex items-center justify-center">
-          <span
-            className={`inline-block text-center text-[clamp(18px,3vw,32px)] font-light transition-all duration-[400ms] ease-in-out ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6">
+      {/* Header */}
+      <header className="mb-8">
+        <h1 className="text-4xl font-bold mb-2">Tech Project Analytics</h1>
+        <p className="text-slate-400">Real-time insights and performance metrics</p>
+      </header>
+
+      {/* Tabs */}
+      <div className="flex gap-4 mb-6 border-b border-slate-700">
+        {['overview', 'projects', 'activity'].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setSelectedTab(tab)}
+            className={`px-4 py-2 capitalize transition-colors ${
+              selectedTab === tab
+                ? 'border-b-2 border-blue-500 text-white'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
-            {slogans[currentIndex]}
-          </span>
-        </div>
-      </main>
-      
-      {/* Start Prompting arrow pointing left - bottom left */}
-      <div className="absolute left-6 md:left-8 bottom-[5%] z-20 flex items-center gap-3 arrow-point-left">
-        <div className="flex items-center gap-2 text-white/80 font-medium text-sm md:text-base">
-          <svg 
-            className="w-5 h-5 md:w-6 md:h-6 animate-bounce-horizontal" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          <span>Start prompting</span>
-        </div>
+            {tab}
+          </button>
+        ))}
       </div>
+
+      {/* Overview Tab */}
+      {selectedTab === 'overview' && (
+        <div className="space-y-6">
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Total Users</div>
+              <div className="text-3xl font-bold">{data.overview.totalUsers.toLocaleString()}</div>
+              <div className="text-green-400 text-sm mt-2">↑ 12.5% from last month</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Active Projects</div>
+              <div className="text-3xl font-bold">{data.overview.activeProjects}</div>
+              <div className="text-green-400 text-sm mt-2">↑ 8.3% from last month</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Deployments</div>
+              <div className="text-3xl font-bold">{data.overview.deployments.toLocaleString()}</div>
+              <div className="text-green-400 text-sm mt-2">↑ 23.1% from last month</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Uptime</div>
+              <div className="text-3xl font-bold">{data.overview.uptime}%</div>
+              <div className="text-green-400 text-sm mt-2">Last 30 days</div>
+            </div>
+          </div>
+
+          {/* User Growth Chart */}
+          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+            <h3 className="text-xl font-semibold mb-4">User Growth (Last 30 Days)</h3>
+            <div className="h-64 flex items-end gap-1">
+              {data.userGrowth.map((day, i) => (
+                <div key={i} className="flex-1 flex flex-col items-center group">
+                  <div
+                    className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t transition-all hover:from-blue-400 hover:to-blue-300"
+                    style={{ height: `${(day.users / 13000) * 100}%` }}
+                  />
+                  <div className="text-xs text-slate-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {day.date}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Performance Metrics */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Avg Response Time</div>
+              <div className="text-2xl font-bold">{data.performance.avgResponseTime}ms</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Requests/Min</div>
+              <div className="text-2xl font-bold">{data.performance.requestsPerMin.toLocaleString()}</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">Error Rate</div>
+              <div className="text-2xl font-bold">{data.performance.errorRate}%</div>
+            </div>
+            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+              <div className="text-slate-400 text-sm mb-2">CPU Usage</div>
+              <div className="text-2xl font-bold">{data.performance.cpuUsage}%</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Projects Tab */}
+      {selectedTab === 'projects' && (
+        <div className="space-y-6">
+          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+            <h3 className="text-xl font-semibold mb-4">Project Distribution</h3>
+            <div className="space-y-4">
+              {data.projectStats.map((stat, i) => (
+                <div key={i}>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-slate-300">{stat.name}</span>
+                    <span className="font-semibold">{stat.count}</span>
+                  </div>
+                  <div className="w-full bg-slate-700 rounded-full h-3">
+                    <div
+                      className={`${stat.color} h-3 rounded-full transition-all duration-500`}
+                      style={{ width: `${(stat.count / 342) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Activity Tab */}
+      {selectedTab === 'activity' && (
+        <div className="space-y-6">
+          <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-slate-700">
+            <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
+            <div className="space-y-4">
+              {data.recentActivity.map((activity, i) => (
+                <div key={i} className="flex items-center gap-4 p-4 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center font-bold">
+                    {activity.user.charAt(0)}
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-white">
+                      <span className="font-semibold">{activity.user}</span>
+                      <span className="text-slate-400"> {activity.action} </span>
+                      <span className="font-semibold">{activity.project}</span>
+                    </div>
+                    <div className="text-slate-500 text-sm">{activity.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
